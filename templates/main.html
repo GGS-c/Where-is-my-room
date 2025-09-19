@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where is My Room</title>
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Where is My Room</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</p>
+  </div>
+
+  <div class="navbar">
+  <nav>
+    <!-- This will call /register route -->
+    <a href="{{ url_for('register') }}">Login/Register</a>
+    
+
+    <!-- This will call /book-now route -->
+    
+
+    <!-- Internal section -->
+    <a href="#contact">Contact</a>
+
+    <!-- This will call /owner route -->
+    <a href="{{ url_for('owner_dashboard') }}">Owner Dashboard</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+  </nav>
+</div>
+
+
+  <!-- Dynamic images from DB -->
+  <section class="images">
+    {% if images and images|length > 0 %}
+      {% for img in images %}
+        <div class="room-card">
+          <img loading="lazy"
+               src="{{ url_for('static', filename='uploads/' ~ img.filename) }}"
+               alt="Room image">
+          <div class="card-info">
+            <p>{{ img.caption or 'Book Now' }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">No rooms yet. Owners will add images soon.</p>
+    {% endif %}
+  </section>
+  <footer>
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: example@gmail.com</p>
+    <p>Phone: +91 9876543210</p>
+
+    <!-- Social Media Links -->
+    <div class="social-icons">
+      <a href="#"><i class="fa fa-facebook"></i></a>
+      <a href="#"><i class="fa fa-twitter"></i></a>
+      <a href="#"><i class="fa fa-instagram"></i></a>
+      <a href="#"><i class="fa fa-google-plus"></i></a>
+      <a href="#"><i class="fa fa-pinterest"></i></a>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-nav">
+      <a href="#">Home</a> |
+      <a href="#">About Us</a> |
+      <a href="#">Contact</a>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter">
+      <form>
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer">
+      <p>Developed by GS and team &copy; 2025. Design inspired by DSKY. All rights reserved.</p>
+    </div>
+  </section>
+</footer>
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</body>
+</html>

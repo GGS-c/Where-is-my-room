@@ -1,0 +1,21 @@
+<form method="post">
+  <label>Username:</label>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <input type="text" name="username" required>
+
+  <label>Password:</label>
+  <input type="password" name="password" required>
+
+  <label>Role:</label>
+  <select name="role" required>
+    <option value="Student">Student</option>
+    <option value="Govt Employee">Govt Employee</option>
+    <option value="Owner">Owner</option>
+    <option value="User">User</option>
+  </select>
+ 
+
+
+  <button type="submit">Register</button>
+   <a href="{{ url_for('login') }}">Login</a>
+</form>

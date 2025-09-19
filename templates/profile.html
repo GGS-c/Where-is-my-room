@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef6ff; text-align: center; padding: 50px; }
+        .box {
+            background: #fff; padding: 20px; border-radius: 10px;
+            width: 300px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        h2 { color: #0073e6; }
+        p { font-size: 16px; }
+        a { display: inline-block; margin-top: 15px; padding: 10px;
+            text-decoration: none; background: #0073e6; color: white; border-radius: 5px; }
+        a:hover { background: #005bb5; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Welcome, {{ user[1] }} 👋</h2>
+        <p><b>User ID:</b> {{ user[0] }}</p>
+        <p><b>Role:</b> {{ user[2] }}</p>
+        <a href="{{ url_for('main') }}">Back</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>
